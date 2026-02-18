@@ -22,7 +22,8 @@ gcloud projects add-iam-policy-binding curvenote-dev-1 \
 gcloud pubsub subscriptions create pmcJatsConvertSub --topic pmcJatsConvertTopic \
   --ack-deadline=600 \
   --push-endpoint=https://pmc-jats-convert-service-v2zyggz2uq-uc.a.run.app \
-  --push-auth-service-account=pmc-jats-convert-invoker@curvenote-dev-1.iam.gserviceaccount.com
+  --push-auth-service-account=pmc-jats-convert-invoker@curvenote-dev-1.iam.gserviceaccount.com \
+  --expiration-period=never
 
 # Test it out!
 gcloud pubsub topics publish pmcJatsConvertTopic --attribute "id=PMC7320451"
